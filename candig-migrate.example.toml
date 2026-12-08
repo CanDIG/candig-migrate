@@ -1,0 +1,17 @@
+# candig-migrate settings. Copy to candig-migrate.toml (ignored by git) and fill in.
+# Command-line options and CANDIG_MIGRATE_* environment variables override these.
+# A relative path is relative to this file's folder.
+
+# The site's CanDIG URL.
+url = "https://candig.example.org"
+
+# Working folder.
+workdir = "migration/"
+
+# The site's CanDIGv2 checkout, used by `upgrade` (Step 3) and by `ingest`
+# (Step 4) to run CanDIGv2's integration tests.
+# candigv2-repo = "/opt/CanDIGv2"
+
+# Site admin token. Optional: you can set CANDIG_MIGRATE_TOKEN instead.
+# If you put it here, make the file private first: chmod 600 candig-migrate.toml
+# token = ""

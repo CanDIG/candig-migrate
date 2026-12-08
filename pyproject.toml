@@ -1,0 +1,32 @@
+[project]
+name = "candigv2-migration"
+version = "0.1.0"
+description = "Moves a CanDIG site's clinical data from the MoH clinical data model v3 to v4"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    # Pinned to an exact release so every site exports with the same client.
+    "candigv2-download-client @ git+https://github.com/CanDIG/candigv2-download-client.git@v0.9.0",
+    "httpx>=0.27",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.scripts]
+candig-migrate = "candig_migrate.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/candig_migrate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
